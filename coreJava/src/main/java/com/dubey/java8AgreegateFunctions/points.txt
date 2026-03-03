@@ -1,0 +1,20 @@
+mapToDouble() is a primitive-specialized stream operation.
+
+It returns a DoubleStream, which is a stream of **primitive double values**, **not** Double` objects.
+
+List<Employee> employees = ...;
+DoubleStream ds = employees.stream()
+    .mapToDouble(Employee::getSalary); // primitive double
+
+
+So here:
+
+ds is a DoubleStream (primitive).
+
+Methods like sum(), average(), max(), min() work directly on primitive doubles.
+
+If you want to convert DoubleStream to Stream<Double> (i.e., the wrapper type),
+ you need boxing:
+ Stream<Double> boxedStream = employees.stream()
+     .mapToDouble(Employee::getSalary) // primitive double
+     .boxed();
